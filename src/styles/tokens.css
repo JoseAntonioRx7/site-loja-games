@@ -1,0 +1,74 @@
+/* MODEL GAMING — tokens.
+   Estúdio escuro do início ao fim. O âmbar é sinal (estado ativo, seleção, foco), nunca decoração. */
+:root {
+  /* Paleta do briefing */
+  --obsidian: #080a0d; /* Obsidian Black — fundo */
+  --graphite: #15191f; /* Graphite — superfícies */
+  --gunmetal: #282e35; /* Gunmetal — bordas fortes, campos */
+  --titanium: #8c959d; /* Titanium — texto secundário: 6.6:1 sobre obsidian */
+  --warm: #f1f0eb; /* Warm White — texto: 18:1 */
+  --amber: #d77b35; /* Signal Amber — sinal: 6.3:1 sobre obsidian */
+
+  /* Derivados */
+  --surface-2: #1c2128;
+  --line: rgba(241, 240, 235, 0.1);
+  --line-strong: rgba(241, 240, 235, 0.22);
+  --amber-soft: rgba(215, 123, 53, 0.16);
+  --error: #ef8a6d; /* 7.2:1 sobre obsidian */
+  --ok: #9fc79a;
+
+  /* Papéis */
+  --bg: var(--obsidian);
+  --text: var(--warm);
+  --text-muted: var(--titanium);
+  --focus: var(--amber);
+
+  /* Tipografia: Space Grotesk (títulos, caixa alta e espaçamento fechado), Manrope (texto e interface),
+     IBM Plex Mono (somente dados técnicos: números, especificações, códigos de modelo) */
+  --display: 'Space Grotesk Variable', 'Space Grotesk', system-ui, sans-serif;
+  --sans: 'Manrope Variable', 'Manrope', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-lead: clamp(1.02rem, 0.96rem + 0.3vw, 1.15rem);
+  --fs-d-sm: clamp(1.4rem, 1.2rem + 0.8vw, 1.9rem);
+  --fs-d-md: clamp(1.9rem, 1.4rem + 1.9vw, 3rem);
+  --fs-d-lg: clamp(2.4rem, 1.5rem + 3.6vw, 4.8rem);
+  --fs-hero: clamp(2.7rem, 1.2rem + 5.6vw, 7.2rem);
+  --track-display: -0.035em;
+
+  /* Espaço */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 7rem;
+  --section-y: clamp(5rem, 3rem + 8vw, 11rem);
+  --gutter: clamp(1.25rem, 0.6rem + 3vw, 3.5rem);
+  --container: 1360px;
+  --header-h: 68px;
+  --radius-s: 4px;
+  --radius-m: 10px;
+
+  /* Movimento: interface 150/200/300 ms; revelações 600 ms */
+  --motion-150: 150ms;
+  --motion-200: 200ms;
+  --motion-300: 300ms;
+  --motion-reveal: 600ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+
+  /* Camadas */
+  --z-overlay: 10;
+  --z-drawer: 60;
+  --z-header: 50;
+  --z-toast: 80;
+  --z-skip: 100;
+
+  color-scheme: dark;
+}

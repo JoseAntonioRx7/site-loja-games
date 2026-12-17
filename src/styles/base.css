@@ -1,0 +1,241 @@
+/* Base: reset, tipografia, botões e utilitários. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 1rem);
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: var(--fs-base);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+img,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+img {
+  height: auto;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+fieldset {
+  margin: 0;
+}
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+fieldset {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--display);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: var(--track-display);
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+kbd,
+.mono {
+  font-family: var(--mono);
+  font-feature-settings: 'zero' 0;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: -4rem;
+  z-index: var(--z-skip);
+  background: var(--warm);
+  color: var(--obsidian);
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-s);
+  font-weight: 600;
+  transition: top var(--motion-200) var(--ease-out);
+}
+.skip-link:focus {
+  top: 1rem;
+}
+.container {
+  width: min(100% - 2 * var(--gutter), var(--container));
+  margin-inline: auto;
+}
+
+/* Títulos de seção */
+.display {
+  font-family: var(--display);
+  font-weight: 500;
+  letter-spacing: var(--track-display);
+  line-height: 0.98;
+  text-transform: uppercase;
+}
+.display--md {
+  font-size: var(--fs-d-md);
+}
+.display--lg {
+  font-size: var(--fs-d-lg);
+}
+.lead {
+  font-size: var(--fs-lead);
+  color: var(--text-muted);
+  max-width: 56ch;
+}
+.note {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+/* Botões: primário claro (alto contraste), fantasma com borda; âmbar só como sinal */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0.8rem 1.5rem;
+  border-radius: var(--radius-s);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  transition:
+    background-color var(--motion-200) var(--ease-out),
+    color var(--motion-200) var(--ease-out),
+    border-color var(--motion-200) var(--ease-out),
+    opacity var(--motion-200) var(--ease-out);
+}
+.btn--primary {
+  background: var(--warm);
+  color: var(--obsidian);
+}
+.btn--primary:hover {
+  background: #ffffff;
+}
+.btn--ghost {
+  border: 1px solid var(--line-strong);
+  color: var(--warm);
+}
+.btn--ghost:hover {
+  border-color: var(--warm);
+}
+.btn--signal {
+  background: var(--amber);
+  color: #120a03;
+}
+.btn--signal:hover {
+  background: #e58a43;
+}
+.btn:disabled,
+.btn[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.btn--sm {
+  min-height: 40px;
+  padding: 0.5rem 1rem;
+}
+.link-line {
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  padding-bottom: 2px;
+  transition: background-size var(--motion-300) var(--ease-out);
+}
+.link-line:hover {
+  background-size: 0 1px;
+  background-position: 100% 100%;
+}
+
+/* Revelação (uma vez, ao entrar na tela) */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity var(--motion-reveal) var(--ease-out),
+    transform var(--motion-reveal) var(--ease-out);
+  transition-delay: var(--delay, 0ms);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Estúdio de captura (?render) */
+.is-render body {
+  overflow: hidden;
+}
